@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Configurações básicas da página -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Título da aba do navegador -->
+  <title>Clínica Vida Plena | Landing Page</title>
+
+  <style>
+    /* Variáveis de cores e estilos principais */
+    :root {
+      --cor-primaria: #0f766e;
+      --cor-secundaria: #14b8a6;
+      --cor-destaque: #f59e0b;
+      --cor-fundo: #f8fafc;
+      --cor-branca: #ffffff;
+      --cor-texto: #1e293b;
+      --cor-texto-suave: #64748b;
+      --cor-borda: #e2e8f0;
+      --sombra: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --sombra-hover: 0 16px 35px rgba(15, 23, 42, 0.12);
+      --raio: 18px;
+      --transicao: 0.3s ease;
+    }
+
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: 14px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Container padrão para centralizar conteúdo */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Cabeçalho fixo no topo */
+    header {
+      background-color: rgba(255, 255, 255, 0.96);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Barra de navegação */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 0;
+      flex-wrap: wrap;
+    }
+
+    /* Logo */
+    .logo {
+      font-size: 1.7rem;
+      font-weight: bold;
+      color: var(--cor-primaria);
+    }
+
+    .logo span {
+      color: var(--cor-secundaria);
+    }
+
+    /* Menu de navegação */
+    .menu {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .menu a {
+      font-weight: bold;
+      color: var(--cor-texto);
+      transition: var(--transicao);
+    }
+
+    .menu a:hover {
+      color: var(--cor-primaria);
+    }
+
+    /* Seção principal com imagem de fundo */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(to right, rgba(15, 118, 110, 0.90), rgba(20, 184, 166, 0.75)),
+        url("https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      color: var(--cor-branca);
+    }
+
+    .hero-content {
+      max-width: 700px;
+      padding: 100px 0;
+    }
+
+    /* Cabeçalhos principais */
+    .hero h1 {
+      font-size: 3rem;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-size: 1.3rem;
+      font-weight: normal;
+      margin-bottom: 18px;
+      color: #ecfeff;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      color: #f8fafc;
+    }
+
+    /* Botão principal */
+    .botao {
+      display: inline-block;
+      background-color: var(--cor-destaque);
+      color: var(--cor-branca);
+      padding: 14px 26px;
+      border-radius: 12px;
+      font-weight: bold;
+      transition: var(--transicao);
+    }
+
+    .botao:hover {
+      background-color: #d97706;
+      transform: translateY(-3px);
+    }
+
+    /* Espaçamento entre seções */
+    section {
+      padding: 80px 0;
+    }
+
+    /* Título e subtítulo das seções */
+    .titulo-secao {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      color: var(--cor-texto);
+    }
+
+    .subtitulo-secao {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 45px;
+      color: var(--cor-texto-suave);
+    }
+
+    /* Grids reutilizáveis */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    /* Cartões padrão */
+    .card {
+      background-color: var(--cor-branca);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio);
+      padding: 26px;
+      box-shadow: var(--sombra);
+      transition: var(--transicao);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--sombra-hover);
+    }
+
+    .card h3 {
+      color: var(--cor-primaria);
+      margin-bottom: 12px;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      color: var(--cor-texto-suave);
+    }
+
+    /* Imagens dos serviços */
+    .servico-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      margin-bottom: 18px;
+    }
+
+    /* Imagens da equipe */
+    .equipe-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      margin-bottom: 16px;
+    }
+
+    /* Cargo dos membros da equipe */
+    .cargo {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: #ecfeff;
+      color: var(--cor-primaria);
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    /* Seção de destaques */
+    .destaques {
+      background: linear-gradient(135deg, #0f766e, #0b5b66);
+      color: white;
+    }
+
+    .destaques .titulo-secao,
+    .destaques .subtitulo-secao {
+      color: white;
+    }
+
+    .destaque-box {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .destaque-box h3 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: white;
+    }
+
+    .destaque-box p {
+      color: #e2e8f0;
+    }
+
+    /* Estilização do formulário */
+    .formulario form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .formulario input,
+    .formulario select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #dbe5ef;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    .formulario input:focus,
+    .formulario select:focus {
+      border-color: var(--cor-secundaria);
+    }
+
+    .formulario button {
+      border: none;
+      background-color: var(--cor-primaria);
+      color: var(--cor-branca);
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: var(--transicao);
+    }
+
+    .formulario button:hover {
+      background-color: #115e59;
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 28px 15px;
+    }
+
+    footer p {
+      margin: 4px 0;
+    }
+
+    /* Responsividade para tablets */
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* Responsividade para celulares */
+    @media (max-width: 600px) {
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-content {
+        padding: 70px 0;
+      }
+
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .titulo-secao {
+        font-size: 1.8rem;
+      }
+
+      .menu {
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho com logo e menu -->
+  <header>
+    <div class="container navbar">
+      <div class="logo">Clínica <span>Vida Plena</span></div>
+
+      <nav class="menu">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Seção principal -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Clínica Vida Plena</h1>
+        <h2>Saúde, acolhimento e tecnologia em um só lugar</h2>
+        <p>
+          A Clínica Vida Plena oferece atendimento médico, exames, orientação nutricional
+          e acompanhamento especializado, sempre com foco na qualidade, no conforto
+          e na melhor experiência para cada paciente.
+        </p>
+        <a href="#contato" class="botao">Agende seu atendimento</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção sobre -->
+  <section id="sobre">
+    <div class="container">
+      <h2 class="titulo-secao">Sobre a Clínica</h2>
+      <p class="subtitulo-secao">
+        Nossa clínica foi idealizada para oferecer um atendimento moderno, ético e humanizado,
+        reunindo profissionais qualificados e serviços de saúde em um ambiente acolhedor.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Quem somos</h3>
+          <p>
+            A Clínica Vida Plena atua no cuidado integral da saúde, combinando atendimento
+            de excelência, estrutura moderna e processos organizados para garantir mais conforto
+            e eficiência no dia a dia dos pacientes.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Nossa missão</h3>
+          <p>
+            Promover saúde e bem-estar por meio de serviços de qualidade, atendimento acolhedor
+            e uso da tecnologia para facilitar a jornada do paciente, desde o primeiro contato
+            até o acompanhamento final.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção de serviços -->
+  <section id="servicos">
+    <div class="container">
+      <h2 class="titulo-secao">Nossos Serviços</h2>
+      <p class="subtitulo-secao">
+        Conheça os principais serviços oferecidos pela clínica para cuidar da sua saúde
+        de forma completa e eficiente.
+      </p>
+
+      <div class="grid-3">
+        <div class="card servico-card">
+          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80" alt="Atendimento médico">
+          <h3>Atendimento Médico</h3>
+          <p>
+            Consultas com profissionais qualificados em diferentes especialidades,
+            proporcionando diagnóstico, orientação e acompanhamento com foco no cuidado integral do paciente.
+          </p>
+        </div>
+
+        <div class="card servico-card">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80" alt="Exames laboratoriais e de imagem">
+          <h3>Exames Laboratoriais e de Imagem</h3>
+          <p>
+            Realização de exames com agilidade, precisão e apoio tecnológico,
+            contribuindo para diagnósticos mais seguros e tratamentos mais eficazes.
+          </p>
+        </div>
+
+        <div class="card servico-card">
+          <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=80" alt="Aconselhamento nutricional">
+          <h3>Aconselhamento Nutricional</h3>
+          <p>
+            Orientação personalizada para ajudar pacientes a desenvolver hábitos saudáveis,
+            melhorar a qualidade de vida e manter uma alimentação equilibrada.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção de diferenciais -->
+  <section class="destaques">
+    <div class="container">
+      <h2 class="titulo-secao">Nossos Diferenciais</h2>
+      <p class="subtitulo-secao">
+        A Clínica Vida Plena busca oferecer mais do que serviços de saúde: entregamos confiança,
+        cuidado e praticidade.
+      </p>
+
+      <div class="grid-3">
+        <div class="destaque-box">
+          <h3>+5.000</h3>
+          <p>Pacientes atendidos</p>
+        </div>
+
+        <div class="destaque-box">
+          <h3>+20</h3>
+          <p>Profissionais capacitados</p>
+        </div>
+
+        <div class="destaque-box">
+          <h3>98%</h3>
+          <p>Satisfação no atendimento</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção equipe -->
+  <section id="equipe">
+    <div class="container">
+      <h2 class="titulo-secao">Nossa Equipe</h2>
+      <p class="subtitulo-secao">
+        Contamos com uma equipe fictícia preparada para atender com responsabilidade,
+        qualidade técnica e acolhimento.
+      </p>
+
+      <div class="grid-3">
+        <div class="card equipe-card">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=80" alt="Dra. Mariana Costa">
+          <span class="cargo">Médica Clínica Geral</span>
+          <h3>Dra. Mariana Costa</h3>
+          <p>
+            Responsável pelo atendimento clínico inicial, orientação aos pacientes
+            e acompanhamento de casos gerais com foco em cuidado humanizado.
+          </p>
+        </div>
+
+        <div class="card equipe-card">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&q=80" alt="Dr. Rafael Mendes">
+          <span class="cargo">Especialista em Diagnóstico</span>
+          <h3>Dr. Rafael Mendes</h3>
+          <p>
+            Atua na análise de exames e apoio ao diagnóstico clínico,
+            contribuindo para decisões médicas mais precisas e seguras.
+          </p>
+        </div>
+
+        <div class="card equipe-card">
+          <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=900&q=80" alt="Nutricionista Fernanda Lima">
+          <span class="cargo">Nutricionista</span>
+          <h3>Fernanda Lima</h3>
+          <p>
+            Desenvolve orientações alimentares personalizadas, auxiliando pacientes
+            na promoção da saúde, prevenção e qualidade de vida.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção de contato com formulário estático -->
+  <section id="contato">
+    <div class="container">
+      <h2 class="titulo-secao">Entre em Contato</h2>
+      <p class="subtitulo-secao">
+        Preencha o formulário abaixo para falar com a clínica. O formulário é estático,
+        conforme solicitado no projeto.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Informações da Clínica</h3>
+          <p><strong>Endereço:</strong> Rua das Flores, 123 - Centro</p>
+          <p><strong>Telefone:</strong> (61) 99999-9999</p>
+          <p><strong>E-mail:</strong> contato@clinicavidaplena.com.br</p>
+          <p><strong>Horário de atendimento:</strong> Segunda a sexta, das 8h às 18h</p>
+        </div>
+
+        <div class="card formulario">
+          <h3>Formulário de Contato</h3>
+          <form>
+            <!-- Campo nome -->
+            <input type="text" name="nome" placeholder="Nome" required>
+
+            <!-- Campo e-mail -->
+            <input type="email" name="email" placeholder="E-mail" required>
+
+            <!-- Campo cidade -->
+            <input type="text" name="cidade" placeholder="Cidade" required>
+
+            <!-- Campo estado -->
+            <select name="estado" required>
+              <option value="">Selecione o Estado</option>
+              <option>AC</option>
+              <option>AL</option>
+              <option>AP</option>
+              <option>AM</option>
+              <option>BA</option>
+              <option>CE</option>
+              <option>DF</option>
+              <option>ES</option>
+              <option>GO</option>
+              <option>MA</option>
+              <option>MT</option>
+              <option>MS</option>
+              <option>MG</option>
+              <option>PA</option>
+              <option>PB</option>
+              <option>PR</option>
+              <option>PE</option>
+              <option>PI</option>
+              <option>RJ</option>
+              <option>RN</option>
+              <option>RS</option>
+              <option>RO</option>
+              <option>RR</option>
+              <option>SC</option>
+              <option>SP</option>
+              <option>SE</option>
+              <option>TO</option>
+            </select>
+
+            <!-- Botão de envio -->
+            <button type="submit">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <p><strong>Clínica Vida Plena</strong></p>
+    <p>&copy; 2026 Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
